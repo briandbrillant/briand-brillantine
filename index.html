@@ -3,27 +3,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Briand & Brillantine - Rencontre</title>
+<title>Briand & Brillantine - Rencontre + Live</title>
 <style>
 body{font-family:Arial;margin:0;background:#fff0f5;text-align:center}
 header{background:#ff2e63;color:white;padding:20px}
-header h1{margin:0;font-size:28px}
-header p{margin:5px}
-.card{background:white;margin:15px auto;padding:15px;border-radius:15px;max-width:400px;box-shadow:0 0 10px #ddd}
-button{background:#ff2e63;color:white;border:none;padding:12px 20px;border-radius:20px;font-size:16px;cursor:pointer;width:100%;margin-top:10px}
+.card{background:white;margin:15px auto;padding:15px;border-radius:15px;max-width:420px;box-shadow:0 0 10px #ddd}
+button{background:#ff2e63;color:white;border:none;padding:12px;border-radius:20px;font-size:16px;cursor:pointer;width:100%;margin-top:8px}
+.liveTik{background:#000}
+.liveFb{background:#1877F2}
 select,input{width:95%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #ddd}
-#chat{display:none}
-#messages{height:200px;overflow:auto;background:#f9f9f9;padding:10px;border-radius:10px;text-align:left}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.profil{background:#fff0f5;padding:10px;border-radius:12px}
+.profil img{width:100%;border-radius:10px}
+#chat,#paywall{display:none}
+#messages{height:180px;overflow:auto;background:#f9f9f9;padding:10px;border-radius:10px;text-align:left}
 .msg{background:#ffe0e8;padding:8px;border-radius:10px;margin:5px 0}
-#paywall{display:none;background:#222;color:white;padding:20px;border-radius:15px;margin:15px}
-.price{background:white;color:#222;padding:15px;border-radius:10px;margin:10px 0}
+.price{background:#f9f9f9;padding:15px;border-radius:10px;margin:10px 0;border:1px solid #eee}
 </style>
 </head>
 <body>
 
 <header>
 <h1>❤️ Briand & Brillantine ❤️</h1>
-<p>Trouve l'amour en Afrique, France & USA</p>
+<p>Rencontre + Live en Direct - Afrique, France & USA</p>
+<button class="liveTik" onclick="window.open('https://www.tiktok.com/@TON_TIKTOK')">🔴 VOIR LE LIVE TIKTOK</button>
+<button class="liveFb" onclick="window.open('https://www.facebook.com/TON_FACEBOOK')">🔴 VOIR LE LIVE FACEBOOK</button>
 </header>
 
 <div class="card" id="inscription">
@@ -32,89 +36,60 @@ select,input{width:95%;padding:12px;margin:8px 0;border-radius:10px;border:1px s
 <option>Bénin</option><option>Togo</option><option>Nigeria</option><option>Ghana</option>
 <option>Côte d'Ivoire</option><option>Sénégal</option><option>Cameroun</option><option>Mali</option>
 <option>Burkina Faso</option><option>Niger</option><option>Congo</option><option>RDC</option>
-<option>Gabon</option><option>France</option><option>Belgique</option><option>Suisse</option>
-<option>Canada</option><option>USA</option>
+<option>France</option><option>Belgique</option><option>Canada</option><option>USA</option>
 </select>
-<input id="nom" placeholder="Ton prénom">
-<input id="ville" placeholder="Ta ville ex: Cotonou">
-<button onclick="commencer()">VOIR LES PROFILS →</button>
+<input placeholder="Ton prénom">
+<input placeholder="Ta ville ex: Cotonou">
+<button onclick="document.getElementById('inscription').style.display='none';document.getElementById('profils').style.display='block'">VOIR LES PROFILS →</button>
 </div>
 
 <div class="card" id="profils" style="display:none">
-<h2>Profils près de toi</h2>
-<p>💃 <b>Brillantine, 24 ans - Cotonou</b><br>Je cherche un homme sérieux ❤️</p>
-<p>💃 <b>Aïcha, 22 ans - Abidjan</b><br>J'aime discuter et rire</p>
-<p>🕺 <b>Briand, 26 ans - Cotonou</b><br>Fondateur du site</p>
-<button onclick="ouvrirChat()">DISCUTER AVEC BRILLANTINE 💬</button>
+<h2>📸 Profils près de toi</h2>
+<p>Mets ton image d'avatars ici sur GitHub sous le nom <b>avatars.jpg</b></p>
+<img src="avatars.jpg" style="width:100%;border-radius:12px">
+<div class="grid">
+<div class="profil"><b>Brillantine, 24 ans</b><br>Cotonou, Bénin<br><button onclick="ouvrirChat()">DISCUTER 💬</button></div>
+<div class="profil"><b>Aïcha, 22 ans</b><br>Abidjan, Côte d'Ivoire<br><button onclick="ouvrirChat()">DISCUTER 💬</button></div>
+<div class="profil"><b>Briand, 26 ans</b><br>Cotonou, Bénin<br><button onclick="ouvrirChat()">DISCUTER 💬</button></div>
+<div class="profil"><b>Kevin, 25 ans</b><br>Paris, France<br><button onclick="ouvrirChat()">DISCUTER 💬</button></div>
+</div>
+<p style="font-size:13px">Tu veux apparaître ici ? Envoie ta vraie photo sur WhatsApp !</p>
 </div>
 
 <div class="card" id="chat">
 <h2>Chat avec Brillantine</h2>
 <p>Il te reste <b><span id="restant">3</span> messages gratuits</b></p>
-<div id="messages">
-<div class="msg"><b>Brillantine:</b> Salut 😊 Tu es de quel pays ?</div>
-</div>
+<div id="messages"><div class="msg"><b>Brillantine:</b> Salut 😊 Tu es de quel pays ?</div></div>
 <input id="texte" placeholder="Écris ton message...">
 <button onclick="envoyer()">ENVOYER</button>
 </div>
 
-<div id="paywall">
-<h2>🔒 Tu as fini tes 3 messages gratuits !</h2>
-<p>Pour continuer à discuter, choisis ton abonnement :</p>
-
-<div class="price">
-<h3>500 FCFA / SEMAINE</h3>
-<p>Chat illimité pendant 7 jours</p>
-<button onclick="payer('500 FCFA / semaine')">CHOISIR 500 FCFA</button>
-</div>
-
-<div class="price">
-<h3>2000 FCFA / MOIS ⭐ MEILLEUR CHOIX</h3>
-<p>Chat illimité pendant 30 jours</p>
-<button onclick="payer('2000 FCFA / mois')">CHOISIR 2000 FCFA</button>
-</div>
-
-<div id="paiement" style="display:none;background:white;color:#222;padding:15px;border-radius:10px;margin-top:10px">
+<div class="card" id="paywall">
+<h2>🔒 3 messages gratuits terminés !</h2>
+<div class="price"><h3>500 FCFA / SEMAINE</h3><button onclick="payer('500 FCFA / semaine')">CHOISIR 500 FCFA</button></div>
+<div class="price"><h3>2000 FCFA / MOIS ⭐</h3><button onclick="payer('2000 FCFA / mois')">CHOISIR 2000 FCFA</button></div>
+<div id="paiement" style="display:none">
 <h3>Payer par MTN MoMo / Moov Money</h3>
 <p id="choixAbo"></p>
 <p><b>MTN MoMo :</b> TON_NUMERO_MTN</p>
 <p><b>Moov Money :</b> TON_NUMERO_MOOV</p>
-<p>1. Envoie l'argent au numéro<br>2. Envoie la capture sur WhatsApp</p>
-<button onclick="window.open('https://wa.me/2290142314707?text=Bonjour, j ai payé mon abonnement')">ENVOYER LA PREUVE SUR WHATSAPP</button>
+<p>1. Envoie l'argent<br>2. Envoie la capture sur WhatsApp</p>
+<button onclick="window.open('https://wa.me/2290142314707?text=Bonjour, j ai payé mon abonnement')">ENVOYER PREUVE WHATSAPP</button>
 </div>
 </div>
 
 <script>
-let compteur = 0;
-function commencer(){
-  document.getElementById('inscription').style.display='none';
-  document.getElementById('profils').style.display='block';
-}
-function ouvrirChat(){
-  document.getElementById('profils').style.display='none';
-  document.getElementById('chat').style.display='block';
-}
+let compteur=0;
+function ouvrirChat(){document.getElementById('profils').style.display='none';document.getElementById('chat').style.display='block';}
 function envoyer(){
-  let t = document.getElementById('texte').value;
-  if(!t) return;
-  compteur++;
-  let box = document.getElementById('messages');
-  box.innerHTML += '<div class="msg"><b>Toi:</b> '+t+'</div>';
-  box.innerHTML += '<div class="msg"><b>Brillantine:</b> Merci 😊 Dis-moi plus sur toi !</div>';
-  document.getElementById('texte').value='';
-  let rest = 3 - compteur;
-  document.getElementById('restant').innerText = rest > 0 ? rest : 0;
-  if(compteur >= 3){
-    setTimeout(()=>{
-      document.getElementById('chat').style.display='none';
-      document.getElementById('paywall').style.display='block';
-    }, 1000);
-  }
+let t=document.getElementById('texte').value; if(!t) return; compteur++;
+let box=document.getElementById('messages');
+box.innerHTML+='<div class="msg"><b>Toi:</b> '+t+'</div><div class="msg"><b>Brillantine:</b> Merci 😊 Dis-moi plus sur toi !</div>';
+document.getElementById('texte').value='';
+document.getElementById('restant').innerText=Math.max(0,3-compteur);
+if(compteur>=3){setTimeout(()=>{document.getElementById('chat').style.display='none';document.getElementById('paywall').style.display='block';},1000);}
 }
-function payer(choix){
-  document.getElementById('paiement').style.display='block';
-  document.getElementById('choixAbo').innerText = 'Tu as choisi : ' + choix;
-}
+function payer(c){document.getElementById('paiement').style.display='block';document.getElementById('choixAbo').innerText='Tu as choisi : '+c;}
 </script>
 </body>
 </html>
