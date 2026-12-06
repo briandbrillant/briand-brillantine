@@ -1,78 +1,120 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Briand & Brillantine - Rencontres au Bénin</title>
+<title>Briand & Brillantine - Rencontre</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#fff5f7;color:#222}
-header{background:#e91e63;color:white;padding:20px;text-align:center}
-.container{max-width:480px;margin:0 auto;padding:15px}
-.card{background:white;border-radius:16px;padding:18px;margin-bottom:15px;box-shadow:0 4px 15px rgba(0,0,0,.08)}
-h2{color:#e91e63;margin-bottom:12px;font-size:20px}
-input,select{width:100%;padding:13px;margin:7px 0;border:1px solid #ddd;border-radius:10px;font-size:15px}
-button{width:100%;padding:14px;border:none;border-radius:12px;background:#e91e63;color:white;font-size:16px;font-weight:bold;cursor:pointer;margin-top:8px}
-button.gold{background:#ff9800}
-.tabs{display:flex;gap:8px;margin-bottom:12px}
-.tabs button{background:#eee;color:#333}
-.tabs button.active{background:#e91e63;color:white}
-.hidden{display:none}
-.profil{display:flex;gap:12px;align-items:center;background:#fff0f4;padding:12px;border-radius:12px;margin-bottom:10px}
-.profil img{width:65px;height:65px;border-radius:50%;object-fit:cover}
-.badge{background:#ff9800;color:white;padding:3px 8px;border-radius:20px;font-size:11px}
-.prix{display:flex;gap:10px;text-align:center}
-.prix div{flex:1;border:2px solid #eee;border-radius:12px;padding:12px}
-.prix div.select{border-color:#e91e63;background:#fff0f4}
-.success{background:#e8f5e9;color:#2e7d32;padding:12px;border-radius:10px;text-align:center;margin-top:10px}
-.topbar{display:flex;justify-content:space-between;align-items:center;background:#222;color:white;padding:12px 15px}
-.topbar button{width:auto;padding:8px 14px;font-size:13px}
+body{font-family:Arial;margin:0;background:#fff0f5;text-align:center}
+header{background:#ff2e63;color:white;padding:20px}
+header h1{margin:0;font-size:28px}
+header p{margin:5px}
+.card{background:white;margin:15px auto;padding:15px;border-radius:15px;max-width:400px;box-shadow:0 0 10px #ddd}
+button{background:#ff2e63;color:white;border:none;padding:12px 20px;border-radius:20px;font-size:16px;cursor:pointer;width:100%;margin-top:10px}
+select,input{width:95%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #ddd}
+#chat{display:none}
+#messages{height:200px;overflow:auto;background:#f9f9f9;padding:10px;border-radius:10px;text-align:left}
+.msg{background:#ffe0e8;padding:8px;border-radius:10px;margin:5px 0}
+#paywall{display:none;background:#222;color:white;padding:20px;border-radius:15px;margin:15px}
+.price{background:white;color:#222;padding:15px;border-radius:10px;margin:10px 0}
 </style>
 </head>
 <body>
-<div id="auth">
-<header><h1>❤️ Briand & Brillantine</h1><p>Rencontres sérieuses au Bénin - Cotonou, Porto-Novo, Parakou</p></header>
-<div class="container">
-<div class="card">
-<div class="tabs"><button id="tabIns" class="active" onclick="showTab('ins')">Inscription</button><button id="tabCon" onclick="showTab('con')">Connexion</button></div>
-<div id="formIns">
-<h2>Crée ton compte gratuit</h2>
-<input id="insNom" placeholder="Ton prénom">
-<input id="insAge" type="number" placeholder="Ton âge">
-<select id="insVille"><option>Cotonou</option><option>Porto-Novo</option><option>Parakou</option><option>Abomey-Calavi</option><option>Bohicon</option><option>Natitingou</option><option>Autre ville</option></select>
-<select id="insSexe"><option value="Femme">Je suis une Femme</option><option value="Homme">Je suis un Homme</option></select>
-<input id="insTel" placeholder="Numéro WhatsApp ex: 0142314707">
-<input id="insPass" type="password" placeholder="Choisis un mot de passe">
-<button onclick="inscrire()">S'INSCRIRE GRATUITEMENT</button>
+
+<header>
+<h1>❤️ Briand & Brillantine ❤️</h1>
+<p>Trouve l'amour en Afrique, France & USA</p>
+</header>
+
+<div class="card" id="inscription">
+<h2>1. Choisis ton pays</h2>
+<select id="pays">
+<option>Bénin</option><option>Togo</option><option>Nigeria</option><option>Ghana</option>
+<option>Côte d'Ivoire</option><option>Sénégal</option><option>Cameroun</option><option>Mali</option>
+<option>Burkina Faso</option><option>Niger</option><option>Congo</option><option>RDC</option>
+<option>Gabon</option><option>France</option><option>Belgique</option><option>Suisse</option>
+<option>Canada</option><option>USA</option>
+</select>
+<input id="nom" placeholder="Ton prénom">
+<input id="ville" placeholder="Ta ville ex: Cotonou">
+<button onclick="commencer()">VOIR LES PROFILS →</button>
 </div>
-<div id="formCon" class="hidden">
-<h2>Connecte-toi</h2>
-<input id="conTel" placeholder="Numéro WhatsApp">
-<input id="conPass" type="password" placeholder="Mot de passe">
-<button onclick="connecter()">SE CONNECTER</button>
-<p style="font-size:13px;text-align:center;margin-top:10px">Compte test : 0142314707 / 1234</p>
+
+<div class="card" id="profils" style="display:none">
+<h2>Profils près de toi</h2>
+<p>💃 <b>Brillantine, 24 ans - Cotonou</b><br>Je cherche un homme sérieux ❤️</p>
+<p>💃 <b>Aïcha, 22 ans - Abidjan</b><br>J'aime discuter et rire</p>
+<p>🕺 <b>Briand, 26 ans - Cotonou</b><br>Fondateur du site</p>
+<button onclick="ouvrirChat()">DISCUTER AVEC BRILLANTINE 💬</button>
 </div>
-<div id="msg"></div>
+
+<div class="card" id="chat">
+<h2>Chat avec Brillantine</h2>
+<p>Il te reste <b><span id="restant">3</span> messages gratuits</b></p>
+<div id="messages">
+<div class="msg"><b>Brillantine:</b> Salut 😊 Tu es de quel pays ?</div>
 </div>
-<div class="card"><h2>💎 Nos Abonnements</h2>
-<div class="prix"><div><h3>GRATUIT</h3><p style="font-size:22px;font-weight:bold">0 F</p><p>✔ Voir les profils<br>✔ 3 messages / jour</p></div>
-<div class="select"><h3>PREMIUM</h3><p style="font-size:22px;font-weight:bold">2000 F / mois</p><p>✔ Messages illimités<br>✔ Voir qui t'aime<br>✔ WhatsApp direct</p><button class="gold" onclick="alert('Pour payer Premium, envoie 2000F par MTN MoMo au 0142314707 puis envoie capture sur WhatsApp')">PRENDRE PREMIUM</button></div></div>
-</div></div></div>
-<div id="app" class="hidden">
-<div class="topbar"><b>❤️ Briand & Brillantine</b><span id="userInfo"></span><button onclick="deconnecter()">Déconnexion</button></div>
-<div class="container">
-<div class="card"><h2>Bienvenue <span id="userNom"></span> ! 🎉</h2><p>Tu es à <span id="userVille"></span>. Voici des célibataires près de toi :</p></div>
-<div id="listeProfils"></div>
-<div class="card"><h2>💎 Passer Premium - 2000F / mois</h2><p>Pour parler sans limite et voir les numéros WhatsApp.</p><button class="gold" onclick="payer()">PAYER PAR MTN MOMO / MOOV MONEY</button><div id="payMsg"></div></div>
-</div></div>
+<input id="texte" placeholder="Écris ton message...">
+<button onclick="envoyer()">ENVOYER</button>
+</div>
+
+<div id="paywall">
+<h2>🔒 Tu as fini tes 3 messages gratuits !</h2>
+<p>Pour continuer à discuter, choisis ton abonnement :</p>
+
+<div class="price">
+<h3>500 FCFA / SEMAINE</h3>
+<p>Chat illimité pendant 7 jours</p>
+<button onclick="payer('500 FCFA / semaine')">CHOISIR 500 FCFA</button>
+</div>
+
+<div class="price">
+<h3>2000 FCFA / MOIS ⭐ MEILLEUR CHOIX</h3>
+<p>Chat illimité pendant 30 jours</p>
+<button onclick="payer('2000 FCFA / mois')">CHOISIR 2000 FCFA</button>
+</div>
+
+<div id="paiement" style="display:none;background:white;color:#222;padding:15px;border-radius:10px;margin-top:10px">
+<h3>Payer par MTN MoMo / Moov Money</h3>
+<p id="choixAbo"></p>
+<p><b>MTN MoMo :</b> TON_NUMERO_MTN</p>
+<p><b>Moov Money :</b> TON_NUMERO_MOOV</p>
+<p>1. Envoie l'argent au numéro<br>2. Envoie la capture sur WhatsApp</p>
+<button onclick="window.open('https://wa.me/2290142314707?text=Bonjour, j ai payé mon abonnement')">ENVOYER LA PREUVE SUR WHATSAPP</button>
+</div>
+</div>
+
 <script>
-function showTab(t){document.getElementById('formIns').classList.toggle('hidden',t!=='ins');document.getElementById('formCon').classList.toggle('hidden',t!=='con');document.getElementById('tabIns').classList.toggle('active',t==='ins');document.getElementById('tabCon').classList.toggle('active',t==='con');}
-function inscrire(){let nom=document.getElementById('insNom').value;let tel=document.getElementById('insTel').value;let pass=document.getElementById('insPass').value;let ville=document.getElementById('insVille').value;if(!nom||!tel||!pass){document.getElementById('msg').innerHTML='<div class="success">Remplis ton prénom, ton numéro et ton mot de passe !</div>';return;}localStorage.setItem('bb_user',JSON.stringify({nom,tel,pass,ville}));entrer(nom,ville);}
-function connecter(){let tel=document.getElementById('conTel').value;let pass=document.getElementById('conPass').value;if(tel==='0142314707' && pass==='1234'){entrer('Invité','Cotonou');return;}let u=JSON.parse(localStorage.getItem('bb_user')||'{}');if(u.tel===tel && u.pass===pass){entrer(u.nom,u.ville);}else{document.getElementById('msg').innerHTML='<div class="success">Numéro ou mot de passe incorrect. Essaie compte test.</div>';}}
-function entrer(nom,ville){document.getElementById('auth').classList.add('hidden');document.getElementById('app').classList.remove('hidden');document.getElementById('userNom').innerText=nom;document.getElementById('userVille').innerText=ville;document.getElementById('userInfo').innerText=nom;let profils=[{n:'Aïcha, 24 ans',v:'Cotonou',img:'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200'},{n:'Grâce, 26 ans',v:'Porto-Novo',img:'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200'},{n:'Briand, 28 ans',v:'Abomey-Calavi',img:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200'},{n:'Chantal, 23 ans',v:'Parakou',img:'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200'},{n:'Marc, 30 ans',v:'Cotonou',img:'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200'}];document.getElementById('listeProfils').innerHTML=profils.map(p=>`<div class="profil"><img src="${p.img}"><div><b>${p.n}</b><br>📍 ${p.v}<br><span class="badge">En ligne</span></div><button style="width:auto;margin-left:auto" onclick="alert('Prends Premium pour discuter avec ${p.n} !')">Discuter</button></div>`).join('');}
-function deconnecter(){document.getElementById('app').classList.add('hidden');document.getElementById('auth').classList.remove('hidden');}
-function payer(){document.getElementById('payMsg').innerHTML='<div class="success">Envoie 2000F par MTN MoMo au <b>01 42 31 47 07</b> (Nom: Briand). Puis envoie la capture sur WhatsApp au même numéro pour activer ton Premium !</div>';}
+let compteur = 0;
+function commencer(){
+  document.getElementById('inscription').style.display='none';
+  document.getElementById('profils').style.display='block';
+}
+function ouvrirChat(){
+  document.getElementById('profils').style.display='none';
+  document.getElementById('chat').style.display='block';
+}
+function envoyer(){
+  let t = document.getElementById('texte').value;
+  if(!t) return;
+  compteur++;
+  let box = document.getElementById('messages');
+  box.innerHTML += '<div class="msg"><b>Toi:</b> '+t+'</div>';
+  box.innerHTML += '<div class="msg"><b>Brillantine:</b> Merci 😊 Dis-moi plus sur toi !</div>';
+  document.getElementById('texte').value='';
+  let rest = 3 - compteur;
+  document.getElementById('restant').innerText = rest > 0 ? rest : 0;
+  if(compteur >= 3){
+    setTimeout(()=>{
+      document.getElementById('chat').style.display='none';
+      document.getElementById('paywall').style.display='block';
+    }, 1000);
+  }
+}
+function payer(choix){
+  document.getElementById('paiement').style.display='block';
+  document.getElementById('choixAbo').innerText = 'Tu as choisi : ' + choix;
+}
 </script>
 </body>
 </html>
