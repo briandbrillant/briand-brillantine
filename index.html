@@ -3,22 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Briand & Brillantine - Rencontre + Live</title>
+<title>Briand & Brillantine</title>
 <style>
 body{font-family:Arial;margin:0;background:#fff0f5;text-align:center}
 header{background:#ff2e63;color:white;padding:20px}
 .card{background:white;margin:15px auto;padding:15px;border-radius:15px;max-width:420px;box-shadow:0 0 10px #ddd}
 button{background:#ff2e63;color:white;border:none;padding:12px;border-radius:20px;font-size:16px;cursor:pointer;width:100%;margin-top:8px}
+.tab{width:48%;background:#eee;color:#333}
+.tab.active{background:#ff2e63;color:white}
 .liveTik{background:#000}
 .liveFb{background:#1877F2}
 select,input{width:95%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #ddd}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .profil{background:#fff0f5;padding:10px;border-radius:12px}
-.profil img{width:100%;border-radius:10px}
-#chat,#paywall{display:none}
+#profils,#chat,#paywall{display:none}
 #messages{height:180px;overflow:auto;background:#f9f9f9;padding:10px;border-radius:10px;text-align:left}
 .msg{background:#ffe0e8;padding:8px;border-radius:10px;margin:5px 0}
-.price{background:#f9f9f9;padding:15px;border-radius:10px;margin:10px 0;border:1px solid #eee}
+.price{background:#f9f9f9;padding:15px;border-radius:10px;margin:10px 0}
 </style>
 </head>
 <body>
@@ -30,30 +31,41 @@ select,input{width:95%;padding:12px;margin:8px 0;border-radius:10px;border:1px s
 <button class="liveFb" onclick="window.open('https://www.facebook.com/TON_FACEBOOK')">🔴 VOIR LE LIVE FACEBOOK</button>
 </header>
 
-<div class="card" id="inscription">
-<h2>1. Choisis ton pays</h2>
-<select id="pays">
-<option>Bénin</option><option>Togo</option><option>Nigeria</option><option>Ghana</option>
-<option>Côte d'Ivoire</option><option>Sénégal</option><option>Cameroun</option><option>Mali</option>
-<option>Burkina Faso</option><option>Niger</option><option>Congo</option><option>RDC</option>
-<option>France</option><option>Belgique</option><option>Canada</option><option>USA</option>
-</select>
-<input placeholder="Ton prénom">
-<input placeholder="Ta ville ex: Cotonou">
-<button onclick="document.getElementById('inscription').style.display='none';document.getElementById('profils').style.display='block'">VOIR LES PROFILS →</button>
+<div class="card" id="auth">
+<h2>Bienvenue 👋</h2>
+<button class="tab active" id="btnIns" onclick="showTab('ins')">INSCRIPTION</button>
+<button class="tab" id="btnCon" onclick="showTab('con')">CONNEXION</button>
+
+<div id="formIns">
+<h3>1. Crée ton compte</h3>
+<select id="pays"><option>Bénin</option><option>Togo</option><option>Nigeria</option><option>Ghana</option><option>Côte d'Ivoire</option><option>Sénégal</option><option>Cameroun</option><option>Mali</option><option>Burkina Faso</option><option>France</option><option>Belgique</option><option>Canada</option><option>USA</option></select>
+<input id="prenom" placeholder="Ton prénom">
+<input id="ville" placeholder="Ta ville ex: Cotonou">
+<input id="tel" placeholder="Ton numéro WhatsApp ex: 01 42...">
+<input id="mdp" type="password" placeholder="Crée un mot de passe">
+<button onclick="inscrire()">S'INSCRIRE →</button>
+<p id="msgIns" style="color:green"></p>
 </div>
 
-<div class="card" id="profils" style="display:none">
+<div id="formCon" style="display:none">
+<h3>2. Connecte-toi</h3>
+<input id="telCon" placeholder="Ton numéro WhatsApp">
+<input id="mdpCon" type="password" placeholder="Ton mot de passe">
+<button onclick="connecter()">SE CONNECTER →</button>
+<p id="msgCon" style="color:red"></p>
+<p style="font-size:13px">Mot de passe oublié ? Crée un nouveau compte.</p>
+</div>
+</div>
+
+<div class="card" id="profils">
 <h2>📸 Profils près de toi</h2>
-<p>Mets ton image d'avatars ici sur GitHub sous le nom <b>avatars.jpg</b></p>
 <img src="avatars.jpg" style="width:100%;border-radius:12px">
 <div class="grid">
 <div class="profil"><b>Brillantine, 24 ans</b><br>Cotonou, Bénin<br><button onclick="ouvrirChat()">DISCUTER 💬</button></div>
-<div class="profil"><b>Aïcha, 22 ans</b><br>Abidjan, Côte d'Ivoire<br><button onclick="ouvrirChat()">DISCUTER 💬</button></div>
-<div class="profil"><b>Briand, 26 ans</b><br>Cotonou, Bénin<br><button onclick="ouvrirChat()">DISCUTER 💬</button></div>
-<div class="profil"><b>Kevin, 25 ans</b><br>Paris, France<br><button onclick="ouvrirChat()">DISCUTER 💬</button></div>
+<div class="profil"><b>Aïcha, 22 ans</b><br>Abidjan<br><button onclick="ouvrirChat()">DISCUTER 💬</button></div>
+<div class="profil"><b>Briand, 26 ans</b><br>Cotonou<br><button onclick="ouvrirChat()">DISCUTER 💬</button></div>
+<div class="profil"><b>Kevin, 25 ans</b><br>Paris<br><button onclick="ouvrirChat()">DISCUTER 💬</button></div>
 </div>
-<p style="font-size:13px">Tu veux apparaître ici ? Envoie ta vraie photo sur WhatsApp !</p>
 </div>
 
 <div class="card" id="chat">
@@ -80,14 +92,41 @@ select,input{width:95%;padding:12px;margin:8px 0;border-radius:10px;border:1px s
 
 <script>
 let compteur=0;
+function showTab(t){
+  document.getElementById('formIns').style.display = t=='ins' ? 'block':'none';
+  document.getElementById('formCon').style.display = t=='con' ? 'block':'none';
+  document.getElementById('btnIns').classList.toggle('active', t=='ins');
+  document.getElementById('btnCon').classList.toggle('active', t=='con');
+}
+function inscrire(){
+  let tel=document.getElementById('tel').value;
+  let mdp=document.getElementById('mdp').value;
+  let prenom=document.getElementById('prenom').value;
+  if(!tel || !mdp || !prenom){alert('Remplis prénom + numéro + mot de passe');return;}
+  localStorage.setItem('user_'+tel, mdp);
+  localStorage.setItem('prenom_'+tel, prenom);
+  document.getElementById('msgIns').innerText='✅ Compte créé ! Maintenant va sur CONNEXION pour te connecter';
+  showTab('con');
+}
+function connecter(){
+  let tel=document.getElementById('telCon').value;
+  let mdp=document.getElementById('mdpCon').value;
+  let vrai=localStorage.getItem('user_'+tel);
+  if(vrai && vrai==mdp){
+    document.getElementById('auth').style.display='none';
+    document.getElementById('profils').style.display='block';
+  } else {
+    document.getElementById('msgCon').innerText='❌ Numéro ou mot de passe incorrect. Inscris-toi d\'abord.';
+  }
+}
 function ouvrirChat(){document.getElementById('profils').style.display='none';document.getElementById('chat').style.display='block';}
 function envoyer(){
-let t=document.getElementById('texte').value; if(!t) return; compteur++;
-let box=document.getElementById('messages');
-box.innerHTML+='<div class="msg"><b>Toi:</b> '+t+'</div><div class="msg"><b>Brillantine:</b> Merci 😊 Dis-moi plus sur toi !</div>';
-document.getElementById('texte').value='';
-document.getElementById('restant').innerText=Math.max(0,3-compteur);
-if(compteur>=3){setTimeout(()=>{document.getElementById('chat').style.display='none';document.getElementById('paywall').style.display='block';},1000);}
+  let t=document.getElementById('texte').value; if(!t) return; compteur++;
+  let box=document.getElementById('messages');
+  box.innerHTML+='<div class="msg"><b>Toi:</b> '+t+'</div><div class="msg"><b>Brillantine:</b> Merci 😊 Dis-moi plus sur toi !</div>';
+  document.getElementById('texte').value='';
+  document.getElementById('restant').innerText=Math.max(0,3-compteur);
+  if(compteur>=3){setTimeout(()=>{document.getElementById('chat').style.display='none';document.getElementById('paywall').style.display='block';},1000);}
 }
 function payer(c){document.getElementById('paiement').style.display='block';document.getElementById('choixAbo').innerText='Tu as choisi : '+c;}
 </script>
