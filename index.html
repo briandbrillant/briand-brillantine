@@ -5,26 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Briand Brillantine - POPPO LIVE</title>
 <style>
-body { background:#0f0f1a; color:white; padding-bottom:120px; }
+* { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
+body { background:#0f0f1a; color:white; padding-bottom:160px; }
 .header { background:linear-gradient(90deg,#ff0055,#ff8800); padding:15px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:100; }
 .logo { font-weight:bold; font-size:20px; }
-.coins { background:gold; color:black; padding:5px 12px; border-radius:20px; font-weight:bold; }
+.coins { background:gold; color:black; padding:5px 12px; border-radius:20px; font-weight:bold; cursor:pointer; }
 .search { background:#222; margin:10px; padding:12px; border-radius:25px; color:#aaa; }
 .section-title { padding:10px 15px; font-weight:bold; font-size:18px; }
-.live-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:0 10px; }
+.live-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:0 10px 20px 10px; }
 .live-card { background:#222; border-radius:15px; overflow:hidden; position:relative; cursor:pointer; }
-.live-card img { width:100%; height:180px; object-fit:cover; }
+.live-card img { width:100%; height:180px; object-fit:cover; display:block; }
 .live-badge { position:absolute; top:8px; left:8px; background:#ff0055; padding:3px 8px; border-radius:10px; font-size:12px; }
 .viewers { position:absolute; top:8px; right:8px; background:rgba(0,0,0,0.6); padding:3px 8px; border-radius:10px; font-size:12px; }
-.live-info { padding:10px; }
+.live-info { padding:10px; line-height:1.4; }
 .level { color:gold; font-size:12px; }
 .gift-bar { display:flex; gap:10px; overflow-x:auto; padding:10px; background:#1a1a2e; }
 .gift { background:#2a2a3e; min-width:70px; text-align:center; padding:10px; border-radius:12px; cursor:pointer; }
 .gift span { font-size:25px; display:block; }
-.bottom-nav { position:fixed; bottom:0; left:0; right:0; background:#1a1a2e; display:flex; justify-content:space-around; padding:12px; }
+.bottom-nav { position:fixed; bottom:0; left:0; right:0; background:#1a1a2e; display:flex; justify-content:space-around; padding:12px 5px 15px 5px; z-index:100; }
+.bottom-nav div { text-align:center; font-size:12px; }
 .go-live { background:#ff0055; width:55px; height:55px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:25px; margin-top:-30px; border:3px solid #0f0f1a; }
-.btn { background:linear-gradient(90deg,#ff0055,#ff8800); border:none; color:white; padding:12px 20px; border-radius:25px; font-weight:bold; width:100%; margin-top:10px; }
-.modal { display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.9); z-index:200; padding:20px; }
+.btn { background:linear-gradient(90deg,#ff0055,#ff8800); border:none; color:white; padding:12px 20px; border-radius:25px; font-weight:bold; width:100%; margin-top:10px; cursor:pointer; }
+.modal { display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.9); z-index:200; padding:20px; overflow:auto; }
 </style>
 </head>
 <body>
@@ -61,16 +63,15 @@ body { background:#0f0f1a; color:white; padding-bottom:120px; }
   </div>
 </div>
 
-<div class="section-title">🎁 Cadeaux POPPO</div>
-<div class="gift-bar">
-  <div class="gift" onclick="sendGift('🌹 Rose',10)"><span>🌹</span>Rose<br>10 🪙</div>
-  <div class="gift" onclick="sendGift('❤️ Coeur',50)"><span>❤️</span>Coeur<br>50 🪙</div>
-  <div class="gift" onclick="sendGift('💎 Diamant',100)"><span>💎</span>Diamant<br>100 🪙</div>
-  <div class="gift" onclick="sendGift('🚗 Voiture',1000)"><span>🚗</span>Voiture<br>1000 🪙</div>
-  <div class="gift" onclick="sendGift('👑 Couronne',5000)"><span>👑</span>Couronne<br>5000 🪙</div>
-</div>
-
-<div style="padding:15px">
+<div style="padding:0 15px 15px 15px">
+  <div class="section-title" style="padding-left:0">🎁 Cadeaux POPPO</div>
+  <div class="gift-bar">
+    <div class="gift" onclick="sendGift('🌹 Rose',10)"><span>🌹</span>Rose<br>10 🪙</div>
+    <div class="gift" onclick="sendGift('❤️ Coeur',50)"><span>❤️</span>Coeur<br>50 🪙</div>
+    <div class="gift" onclick="sendGift('💎 Diamant',100)"><span>💎</span>Diamant<br>100 🪙</div>
+    <div class="gift" onclick="sendGift('🚗 Voiture',1000)"><span>🚗</span>Voiture<br>1000 🪙</div>
+    <div class="gift" onclick="sendGift('👑 Couronne',5000)"><span>👑</span>Couronne<br>5000 🪙</div>
+  </div>
   <button class="btn" onclick="goLive()">🔴 LANCER MON LIVE - GO LIVE</button>
   <button class="btn" style="background:#25D366" onclick="window.open('https://wa.me/2290160197109')">💬 WHATSAPP</button>
 </div>
